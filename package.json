@@ -2,7 +2,12 @@
   "name": "ch.kimhauser.cordova.plugins.ipaddressinfos.testapp",
   "displayName": "cordova-plugin-ip-address-infos-testapp",
   "version": "1.0.0",
-  "description": "A sample Apache Cordova application that responds to the deviceready event.",
+  "description": "Cordova test app project that uses the 'cordova-plugin-ip-address-infos'  plugin to read the device's current IP address on Android (Kotlin) and iOS (Swift).",
+  "author": "Kim-David Hauser (jetedonner)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jetedonner/cordova-plugin-ip-address-infos-testapp.git"
+  },
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
@@ -10,6 +15,19 @@
   "keywords": [
     "ecosystem:cordova"
   ],
-  "author": "Apache Cordova Team",
-  "license": "Apache-2.0"
+  "license": "MIT",
+  "devDependencies": {
+    "@jetedonner/cordova-plugin-ip-address-infos": "file:libs/cordova-plugin-ip-address-infos",
+    "cordova-android": "^15.1.0",
+    "cordova-ios": "^8.2.0"
+  },
+  "cordova": {
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "plugins": {
+      "cordova-plugin-ip-address-infos": {}
+    }
+  }
 }

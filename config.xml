@@ -1,11 +1,15 @@
 <?xml version='1.0' encoding='utf-8'?>
-<widget id="ch.kimhauser.cordova.plugins.ipaddressinfos.testapp" version="1.0.0" xmlns="http://www.w3.org/ns/widgets" xmlns:cdv="http://cordova.apache.org/ns/1.0">
+<widget id="ch.kimhauser.cordova.plugins.ipaddressinfos.testapp" 
+        version="1.0.0" 
+        xmlns="http://www.w3.org/ns/widgets" 
+        xmlns:cdv="http://cordova.apache.org/ns/1.0">
+
     <name>cordova-plugin-ip-address-infos-testapp</name>
     <description>
-        A sample Apache Cordova application that responds to the deviceready event.
+        A sample Apache Cordova application that tests the 'cordova-plugin-ip-address-infos' plugin that gets the device's current local IP address informations on Android and iOS.
     </description>
-    <author email="dev@cordova.apache.org" href="https://cordova.apache.org">
-        Apache Cordova Team
+    <author email="kim@kimhauser.ch" href="https://kimhauser.ch">
+        Kim-David Hauser (jetedonner)
     </author>
     <content src="index.html" />
     <allow-intent href="http://*/*" />
