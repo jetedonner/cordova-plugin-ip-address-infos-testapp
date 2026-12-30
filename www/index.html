@@ -37,14 +37,31 @@
         <title>Hello World</title>
     </head>
     <body>
-        <div class="app">
-            <h1>Apache Cordova</h1>
-            <div id="deviceready" class="blink">
-                <p class="event listening">Connecting to Device</p>
-                <p class="event received">Device is Ready</p>
-            </div>
-            <button id="cmdGetInfos" value="Get Infos" style="margin-top: 25px;">Get Infos</button><br/>
-            <div id="divInfos" style="margin-top: 25px;"></div>
+        <div id="divMain">
+            <img src="img/DaVeInc_128x128.png" alt="DaVeInc Icon" />
+            <br/>
+            <h1>IP Address Info</h1>
+            <small>Cordova Plugin Test-App</small>
+            <br/><br/>
+            <input type="checkbox" id="chkShowInactive" name="chkShowInactive" value="false"> Show Inactive Interfaces<br><br>
+            <input type="checkbox" id="chkShowAdvanced" name="chkShowAdvanced" value="true" checked> Show Advanced Infos<br><br>
+            <button id="cmdGetInfos" value="Get Infos" style="margin-top: 25px;">Get Infos</button>
+            <br/>
+            <div id="divInfos" style="margin-top: 25px; margin-bottom: 25px;"></div>
+            <table>
+                <thead>
+                    <tr>
+                        <td>IPv4</td>
+                        <td>IPv6</td>
+                        <td>Interface</td>
+                        <td>Active</td>
+                        <td>MTU</td>
+                    </tr>
+                </thead>
+                <tbody id="tbIPList">
+
+                </tbody>
+            </table>
         </div>
         <script src="cordova.js"></script>
         <script src="js/index.js"></script>
