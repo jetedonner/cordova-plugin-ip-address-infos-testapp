@@ -51,7 +51,7 @@ function onDeviceReady() {
                             for (let index = 0; index < ipAddresses.length; index++) {
 
                                 const ipAddress = ipAddresses[index] || {};
-                                addIPAddrToTbl(ipAddress);
+                                addIPAddrToTbl(ipAddress, chkShowInactive, chkShowAdvanced);
                             }
                         } else {
                             divInfos.innerHTML = '<p>No IP addresses found.</p>';
@@ -76,13 +76,58 @@ function onDeviceReady() {
     });
 }
 
-function addIPAddrToTbl(ipAddress){
+function addIPAddrToTbl(ipAddress, chkShowInactive, chkShowAdvanced){
     document.getElementById('tbIPList').innerHTML += 
         '<tr>' + 
             '<td>' + (ipAddress.ipv4 ?? 'n/a') + '</td>' + 
             '<td>' + (ipAddress.ipv6 ?? 'n/a') + '</td>' + 
             '<td>' + (ipAddress.interface ?? 'n/a') + '</td>' + 
             '<td>' + (ipAddress.isActive ?? 'n/a')  + '</td>' +
-            '<td>' + (ipAddress.mtu ?? 'n/a')  + '</td>' + 
+            // '<td>' + (ipAddress.mtu ?? 'n/a')  + '</td>' + 
         '</tr>';
+
+        if(chkShowAdvanced){
+            document.getElementById('tbIPList').innerHTML += 
+                '<tr>' + 
+                    '<td colspan="2">' + 
+                        '- MTU: ' + 
+                    '</td>' +
+                    '<td colspan="2">' + 
+                        '' + (ipAddress.mtu ?? 'n/a') + 
+                    '</td>' +
+                '</tr>' + 
+                '<tr>' + 
+                    '<td colspan="2">' + 
+                        '- isPointToPoint: ' + 
+                    '</td>' +
+                    '<td colspan="2">' + 
+                        '' + (ipAddress.isPointToPoint ?? 'n/a') + 
+                    '</td>' +
+                '</tr>' + 
+                '<tr>' + 
+                    '<td colspan="2">' + 
+                        '- isVirtual: ' + 
+                    '</td>' +
+                    '<td colspan="2">' + 
+                        '' + (ipAddress.isVirtual ?? 'n/a') + 
+                    '</td>' +
+                '</tr>' + 
+                '<tr>' + 
+                    '<td colspan="2" style="padding-bottom: 10px;">' + 
+                        '- supportsMulticast: ' + 
+                    '</td>' +
+                    '<td colspan="2" style="padding-bottom: 10px;">' + 
+                        '' + (ipAddress.supportsMulticast ?? 'n/a') + 
+                    '</td>' +
+                // '</tr>' + 
+                //         '- isPointToPoint: ' + (ipAddress.isPointToPoint ?? 'n/a') + '<br/>' + 
+                //         '- isVirtual: ' + (ipAddress.isVirtual ?? 'n/a') + '<br/>' + 
+                //         '- supportsMulticast: ' + (ipAddress.supportsMulticast ?? 'n/a') + '<br/><br/>' + 
+                    // '</td>' + 
+                    // '<td>' + (ipAddress.ipv6 ?? 'n/a') + '</td>' + 
+                    // '<td>' + (ipAddress.interface ?? 'n/a') + '</td>' + 
+                    // '<td>' + (ipAddress.isActive ?? 'n/a')  + '</td>' +
+                    // '<td>' + (ipAddress.mtu ?? 'n/a')  + '</td>' + 
+                '</tr>';
+        }
 }
